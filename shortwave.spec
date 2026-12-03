@@ -52,7 +52,10 @@ A GTK3 app for finding and listening to internet radio stations.
 
 %prep
 %autosetup -n %{oname}-%{version} -p 1 -a 1
-%cargo_prep -v vendor 
+%cargo_prep -v vendor
+# openssl-sys 0.9.111 rejects OpenSSL 4. The 3.x bindings match this ABI.
+sed -i -e 's/openssl_version >= 0x4_00_00_00_0/openssl_version >= 0x5_00_00_00_0/' \
+	vendor/openssl-sys/build/main.rs 
 
 %install -a
 %find_lang %{name}
